@@ -192,6 +192,12 @@ jobs:
         with: 
           packages: python3 git curl ccache libelf-dev build-essential flex bison libssl-dev libncurses-dev liblz4-tool zlib1g-dev libxml2-utils rsync unzip gawk dos2unix
           execute_install_scripts: true
+
+      - name: "📦 Ensure ccache | 确保安装ccache"
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ccache
+          command -v ccache
          
       - name: "💾 Restore ccache (With SUSFS) | 恢复ccache缓存 (With SUSFS)"
         if: ${{ github.event.inputs.SUSFS == 'On' }}
